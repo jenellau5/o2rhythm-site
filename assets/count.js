@@ -24,7 +24,10 @@
     } catch (e) {}
   }
 
-  send({ type: 'page', path: path, src: src });
+  // New or returning: this browser only remembers that it has visited before. Nothing identifies it.
+  var ret = 'new';
+  try { ret = localStorage.getItem('o2r_site_seen') ? 'returning' : 'new'; localStorage.setItem('o2r_site_seen', '1'); } catch (e) {}
+  send({ type: 'page', path: path, src: src, ret: ret });
   document.addEventListener('click', function (e) {
     var link = e.target.closest && e.target.closest('a[href]');
     if (!link) return;
