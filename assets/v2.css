@@ -117,3 +117,7 @@
   .v2Situations, .v2Pillars, .v2Checks { grid-template-columns: 1fr; }
   .v2Pillars .v2Phone--sm { max-width: 200px; }
 }
+
+/* Accessibility: teal used for small text is darkened to reach 4.5:1 contrast (WCAG 2.2 AA) */
+:root { --teal-text: #00796b; }
+.v2Sit b, .lpQuotes figcaption, .kitItem .number, .step span, .parentNote .eyebrow { color: var(--teal-text) !important; }

@@ -88,7 +88,7 @@
     <header class="siteHeader">
         <div class="wrap navWrap">
             <a class="brand" href="/" aria-label="O₂ Rhythm home"><img src="/assets/img/banner.webp" alt="O₂ Rhythm logo" width="640" height="295" /></a>
-            <button class="menuButton" type="button" aria-label="Open navigation">Menu</button>
+            <button class="menuButton" type="button" aria-expanded="false">Menu</button>
             <nav class="nav">
                 <a href="/#how">How it works</a>
                 <a href="/plus/">Plus</a>
@@ -208,7 +208,7 @@
         document.getElementById('year').textContent = new Date().getFullYear();
         const menuButton = document.querySelector('.menuButton');
         const nav = document.querySelector('.nav');
-        menuButton.addEventListener('click', () => nav.classList.toggle('open'));
+        menuButton.addEventListener('click', () => menuButton.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
         document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
     </script>
     <script src="/assets/count.js" defer></script>

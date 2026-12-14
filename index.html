@@ -84,7 +84,7 @@
                 <img src="/assets/img/banner.webp" alt="O₂ Rhythm logo" width="640" height="295" />
             </a>
 
-            <button class="menuButton" type="button" aria-label="Open navigation">Menu</button>
+            <button class="menuButton" type="button" aria-expanded="false">Menu</button>
 
             <nav class="nav">
                 <a href="/#how">How it works</a>
@@ -426,7 +426,7 @@
         const nav = document.querySelector('.nav');
 
         menuButton.addEventListener('click', () => {
-            nav.classList.toggle('open');
+            menuButton.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
         });
 
         document.querySelectorAll('.nav a').forEach((link) => {
