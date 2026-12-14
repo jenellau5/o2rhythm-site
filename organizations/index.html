@@ -20,6 +20,7 @@
     <meta name="theme-color" content="#0d1b3e" />
     <link rel="icon" href="/assets/img/icon-192.png" type="image/png" />
     <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/v2.css" />
     <style>
         .orgHero { background: linear-gradient(135deg, #eefcfb 0%, #f3f7ff 58%, #fff 100%); padding: 96px 0 88px; }
         .orgHeroGrid { display:grid; grid-template-columns:1.15fr .85fr; gap:72px; align-items:center; }
@@ -88,12 +89,11 @@
             <a class="brand" href="/" aria-label="O₂ Rhythm home"><img src="/assets/img/banner.webp" alt="O₂ Rhythm logo" width="640" height="295" /></a>
             <button class="menuButton" type="button" aria-label="Open navigation">Menu</button>
             <nav class="nav">
-                <a href="/#how">How It Works</a>
-                <a href="/organizations/" aria-current="page">Organizations</a>
-                <a href="/airnotes/">Air Notes</a>
+                <a href="/#how">How it works</a>
+                <a href="/plus/">Plus</a>
+                <a href="/partners/">Partners</a>
                 <a href="/about/">About</a>
-                <a href="#contact">Contact</a>
-                <a class="navCta" href="https://app.o2rhythm.com" target="_blank" rel="noopener">Open O₂ Rhythm</a>
+                <a class="navCta" href="https://app.o2rhythm.com/?src=site-organizations">Open O2 Rhythm</a>
             </nav>
         </div>
     </header>
@@ -184,14 +184,14 @@
                     <h3>90-day pilot</h3>
                     <p class="orgPrice">$500 <span>one time</span></p>
                     <p>Try it with your team before committing. Credited toward your first year if you continue.</p>
-                    <ul><li>Your own QR code and starting moment</li><li>Printed and digital launch kit</li><li>Your support contacts in the app</li><li>Results report at day 90</li></ul>
+                    <ul><li>Your own QR code and starting moment</li><li>Printed and digital launch kit</li><li>Your support contacts in the app</li><li>Results report at day 90</li><li>5 Plus memberships for 90 days, once Plus launches</li></ul>
                 </article>
                 <article class="partner featured">
                     <p class="eyebrow">Founding partner pricing</p>
                     <h3>Team</h3>
                     <p class="orgPrice">$1,500 <span>per year</span></p>
                     <p class="orgPriceNote">Locked for two years for our first five partners. Standard price $2,400 per year.</p>
-                    <ul><li>Up to 100 people at one site</li><li>Everything in the pilot</li><li>Quarterly anonymous reports</li><li>Words from your own field</li><li>Updates as O₂ Rhythm grows</li></ul>
+                    <ul><li>Up to 100 people at one site</li><li>10 annual Plus memberships, once Plus launches</li><li>Everything in the pilot</li><li>Quarterly anonymous reports</li><li>Words from your own field</li><li>Updates as O₂ Rhythm grows</li></ul>
                 </article>
                 <article class="partner">
                     <p class="eyebrow">Founding partner pricing</p>
@@ -199,10 +199,10 @@
                     <p class="orgPrice">$2,500 <span>per year</span></p>
                     <p class="orgPriceNote">Locked for two years for our first five partners. Standard price $3,500 per year.</p>
                     <p>101 to 300 people, or up to 3 sites, shifts, or departments.</p>
-                    <ul><li>Separate entry points by site or team</li><li>Larger printed kit</li><li>Launch support for each site</li><li>Combined and per-site reports</li></ul>
+                    <ul><li>25 annual Plus memberships, once Plus launches</li><li>Separate entry points by site or team</li><li>Larger printed kit</li><li>Launch support for each site</li><li>Combined and per-site reports</li></ul>
                 </article>
             </div>
-            <p class="wrap smallNote"><strong>Large organizations</strong> (more than 300 people or 4 or more sites): from $3,500 per year, built around your sites. For larger systems, custom campaigns, and Air Notes for schools and youth programs, <a href="#contact" style="color:var(--teal);font-weight:700;">ask for a custom quote</a>. Anyone can share the free public link at any time. Need it on one page for a decision-maker? <a href="/organizations/o2rhythm-overview.pdf" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;">Download the overview (PDF)</a>.</p>
+            <p class="wrap smallNote"><strong>Large organizations</strong> (more than 300 people or 4 or more sites): from $3,500 per year, built around your sites, with 50 annual Plus memberships. Active organization customers can add Plus memberships at $15 each per year. Sponsoring just a few people? <a href="/partners/" style="color:var(--teal);font-weight:700;">See Partners</a>: 10 Plus memberships for $199. For larger systems, custom campaigns, and Air Notes for schools and youth programs, <a href="#contact" style="color:var(--teal);font-weight:700;">ask for a custom quote</a>. Anyone can share the free public link at any time. Need it on one page for a decision-maker? <a href="/organizations/o2rhythm-overview.pdf" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700;">Download the overview (PDF)</a>.</p>
         </section>
 
         <section class="section" id="contact">
@@ -221,7 +221,12 @@
         </section>
     </main>
 
-    <footer class="footer"><div class="wrap footerInner"><p>© <span id="year"></span> O₂ Rhythm. All rights reserved.</p><p><a href="/">Home</a> &nbsp;•&nbsp; Regulate • Reflect • Connect</p></div></footer>
+    <footer class="footer">
+        <div class="wrap footerInner">
+            <p>© <span id="year"></span> O₂ Rhythm. Not a substitute for professional or emergency care. In crisis, call or text <a href="tel:988" style="color:var(--teal);">988</a>, or call 911.</p>
+            <p class="v2FooterLinks"><a href="/#how">How it works</a><a href="/plus/">Plus</a><a href="/partners/">Partners</a><a href="/organizations/">Organizations</a><a href="/airnotes/">Air Notes</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="mailto:hello@o2rhythm.com">hello@o2rhythm.com</a></p>
+        </div>
+    </footer>
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
         const menuButton = document.querySelector('.menuButton');

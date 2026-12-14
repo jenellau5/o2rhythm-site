@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy | O2 Rhythm</title>
+    <meta name="description" content="How O2 Rhythm handles your information, in plain language: no accounts, private writing stays on your phone, anonymous daily totals only, and what happens if you join the Plus list." />
+    <link rel="canonical" href="https://o2rhythm.com/privacy/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="O₂ Rhythm" />
+    <meta property="og:title" content="Privacy | O2 Rhythm" />
+    <meta property="og:description" content="How O2 Rhythm handles your information, in plain language: no accounts, private writing stays on your phone, anonymous daily totals only, and what happens if you join the Plus list." />
+    <meta property="og:url" content="https://o2rhythm.com/privacy/" />
+    <meta property="og:image" content="https://o2rhythm.com/assets/img/og-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://o2rhythm.com/assets/img/og-share.jpg" />
+    <meta name="theme-color" content="#0d1b3e" />
+    <link rel="icon" href="/assets/img/icon-192.png" type="image/png" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/v2.css" />
+</head>
+<body>
+    <header class="siteHeader">
+        <div class="wrap navWrap">
+            <a class="brand" href="/" aria-label="O₂ Rhythm home"><img src="/assets/img/banner.webp" alt="O₂ Rhythm logo" width="640" height="295" /></a>
+            <button class="menuButton" type="button" aria-label="Open navigation">Menu</button>
+            <nav class="nav">
+                <a href="/#how">How it works</a>
+                <a href="/plus/">Plus</a>
+                <a href="/partners/">Partners</a>
+                <a href="/about/">About</a>
+                <a class="navCta" href="https://app.o2rhythm.com/?src=site-privacy">Open O2 Rhythm</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="section">
+            <div class="wrap v2Doc">
+                <p class="eyebrow">Privacy</p>
+                <h1 style="font-size:clamp(2rem,5vw,3rem);color:var(--navy)">Privacy, in plain language.</h1>
+                <p>Last updated December 13, 2026. This is a plain-language summary. A full privacy policy and terms of service, reviewed by an attorney, will be published before accounts or payments are offered.</p>
+
+                <h2>Using O2 Rhythm</h2>
+                <ul>
+                    <li>You don't create an account, and we don't ask for your name.</li>
+                    <li>What you write in Reflect stays on your phone. We never receive it unless you choose to turn it into a letter for others.</li>
+                    <li>"Email it to myself" opens your own email app. Your writing does not pass through O2 Rhythm.</li>
+                    <li>Your Quick Reset choice, drafts and "what helped last time" are stored only on your phone.</li>
+                </ul>
+
+                <h2>What we count</h2>
+                <p>We keep anonymous daily totals, for example how many Quick Resets were started, which moments were picked, or how many letters were read. These totals have no name, account, device ID or IP address attached, and they can't be linked to one person. If you arrived from a link with a campaign code, the code is counted with the visit. We don't use advertising trackers or sell anything.</p>
+
+                <h2>Letters you share</h2>
+                <p>If you choose to leave a letter for others, it's stored with the optional details you picked (like the kind of moment), read by a person before it's shared, and shown without your name. Please leave out names and anything that could identify someone.</p>
+
+                <h2>Sit with me</h2>
+                <p>A Sit with me invite creates a random room code. If you add your first name, it's shown to the person you invited. The room and anything in it are deleted within 25 minutes.</p>
+
+                <h2>The Plus list and partner inquiries</h2>
+                <p>If you join the Plus early-access list, we keep your email, the features you picked, your plan preference and the date. If you send a partner or organization inquiry, we keep what you entered so we can reply. These are stored separately from the anonymous totals and are never connected to anything you do in the app. We use them only to contact you about Plus or your inquiry. To be removed, email <a href="mailto:hello@o2rhythm.com">hello@o2rhythm.com</a>.</p>
+
+                <h2>Who stores it</h2>
+                <p>O2 Rhythm runs on Vercel (hosting), Upstash (anonymous totals, Sit with me rooms, the Plus list) and Airtable (shared letters and moderation). We don't use your information to train AI or for marketing profiles.</p>
+
+                <h2>Age</h2>
+                <p>O2 Rhythm is for people 13 and older. The Plus list and partner inquiries are for people 18 and older. O2 Rhythm is not directed to children under 13. Air Notes is a separate experience for younger people and the adults who support them.</p>
+
+                <h2>Not emergency care</h2>
+                <p>O2 Rhythm is a self-support tool. It isn't therapy, medical care or an emergency service, and nobody monitors what happens in the app. If you might hurt yourself or you're in danger, call or text <a href="tel:988">988</a>, or call 911.</p>
+
+                <h2>Questions</h2>
+                <p>Email <a href="mailto:hello@o2rhythm.com">hello@o2rhythm.com</a>.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="wrap footerInner">
+            <p>© <span id="year"></span> O₂ Rhythm. Not a substitute for professional or emergency care. In crisis, call or text <a href="tel:988" style="color:var(--teal);">988</a>, or call 911.</p>
+            <p class="v2FooterLinks"><a href="/#how">How it works</a><a href="/plus/">Plus</a><a href="/partners/">Partners</a><a href="/organizations/">Organizations</a><a href="/airnotes/">Air Notes</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="mailto:hello@o2rhythm.com">hello@o2rhythm.com</a></p>
+        </div>
+    </footer>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const menuButton = document.querySelector('.menuButton');
+        const nav = document.querySelector('.nav');
+        menuButton.addEventListener('click', () => nav.classList.toggle('open'));
+        document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
+    </script>
+    <script src="/assets/forms.js" defer></script>
+    <script src="/assets/count.js" defer></script>
+</body>
+</html>

@@ -1,22 +1,34 @@
-/* Anonymous counting for o2rhythm.com: one count per page visit, and one when someone taps into the app.
-   No cookies, nothing stored, nothing about who you are. Only totals per page. */
+/* Anonymous counting for o2rhythm.com: one count per page visit, one when someone taps into the app,
+   and one when someone taps through to Plus. No cookies, nothing stored, nothing about who you are.
+   A campaign code (?src=ig) is counted with the visit, cleaned to letters, numbers and hyphens. */
 (function () {
-  if (location.hostname !== 'o2rhythm.com') return;
-  var url = 'https://app.o2rhythm.com/api/track';
+  var host = location.hostname;
+  var live = host === 'o2rhythm.com' || host === 'www.o2rhythm.com';
+  var preview = /\.vercel\.app$/.test(host);
+  if (!live && !preview) return;
+  // The preview copy of the site is built to talk to the preview app instead
+  var appOrigin = document.documentElement.getAttribute('data-api') || 'https://app.o2rhythm.com';
+  var api = appOrigin + '/api/track';
   var path = location.pathname.replace(/index\.html$/, '');
   if (path.charAt(path.length - 1) !== '/') path += '/';
+  var src = '';
+  try {
+    src = (new URLSearchParams(location.search).get('src') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32);
+  } catch (e) {}
 
-  function count(type) {
-    var body = JSON.stringify({ type: type, path: path });
+  function send(body) {
+    var json = JSON.stringify(body);
     try {
-      if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return;
-      fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });
+      if (navigator.sendBeacon && navigator.sendBeacon(api, json)) return;
+      fetch(api, { method: 'POST', body: json, keepalive: true, mode: 'no-cors' });
     } catch (e) {}
   }
 
-  count('page');
+  send({ type: 'page', path: path, src: src });
   document.addEventListener('click', function (e) {
-    var link = e.target.closest && e.target.closest('a[href^="https://app.o2rhythm.com"]');
-    if (link) count('toapp');
+    var link = e.target.closest && e.target.closest('a[href]');
+    if (!link) return;
+    if (link.href.indexOf(appOrigin) === 0) send({ type: 'toapp', path: path });
+    if (link.hasAttribute('data-plus-link')) send({ type: 'ev', name: 'plus', p: { where: path === '/' ? 'site-home' : 'site-nav' } });
   });
 })();

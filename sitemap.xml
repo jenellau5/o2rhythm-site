@@ -60,4 +60,19 @@
     <lastmod>2026-10-12</lastmod>
     <priority>0.60</priority>
   </url>
+  <url>
+    <loc>https://o2rhythm.com/plus/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://o2rhythm.com/partners/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://o2rhythm.com/privacy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.30</priority>
+  </url>
 </urlset>
