@@ -56,6 +56,11 @@
     <priority>0.70</priority>
   </url>
   <url>
+    <loc>https://o2rhythm.com/guides/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.70</priority>
+  </url>
+  <url>
     <loc>https://o2rhythm.com/about/</loc>
     <lastmod>2026-10-12</lastmod>
     <priority>0.60</priority>
