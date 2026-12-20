@@ -16,6 +16,36 @@
     src = (new URLSearchParams(location.search).get('src') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 32);
   } catch (e) {}
 
+  // No link code? Name the site they clicked over from (facebook, google...). Only the site name is kept,
+  // never the page, the post or the person.
+  function fromSite() {
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    var has = function (re) { return re.test(ref); };
+    if (!ref) {
+      try { if (new URLSearchParams(location.search).has('fbclid')) return 'fb-or-instagram'; } catch (e) {}
+      return '';
+    }
+    if (has(/(^|\.)o2rhythm\.com$/)) return 'site';
+    if (has(/(^|\.)(facebook\.com|fb\.com|fb\.me)$/)) return 'facebook';
+    if (has(/(^|\.)instagram\.com$/)) return 'instagram';
+    if (has(/(^|\.)threads\.(net|com)$/)) return 'threads';
+    if (has(/(^|\.)google\.[a-z.]+$/)) return 'google';
+    if (has(/(^|\.)bing\.com$/)) return 'bing';
+    if (has(/(^|\.)duckduckgo\.com$/)) return 'duckduckgo';
+    if (has(/(^|\.)yahoo\.com$/)) return 'yahoo';
+    if (has(/(^|\.)reddit\.com$/)) return 'reddit';
+    if (has(/(^|\.)(linkedin\.com|lnkd\.in)$/)) return 'linkedin';
+    if (has(/(^|\.)(t\.co|x\.com|twitter\.com)$/)) return 'x';
+    if (has(/(^|\.)tiktok\.com$/)) return 'tiktok';
+    if (has(/(^|\.)(youtube\.com|youtu\.be)$/)) return 'youtube';
+    if (has(/(^|\.)pinterest\.[a-z.]+$/)) return 'pinterest';
+    if (has(/(^|\.)producthunt\.com$/)) return 'producthunt';
+    if (has(/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|copilot\.microsoft\.com)$/)) return 'ai-assistant';
+    return 'other-site';
+  }
+  if (!src) src = fromSite();
+
   function send(body) {
     var json = JSON.stringify(body);
     try {
