@@ -54,10 +54,27 @@
     } catch (e) {}
   }
 
-  // New or returning: this browser only remembers that it has visited before. Nothing identifies it.
-  var ret = 'new';
-  try { ret = localStorage.getItem('o2r_site_seen') ? 'returning' : 'new'; localStorage.setItem('o2r_site_seen', '1'); } catch (e) {}
-  send({ type: 'page', path: path, src: src, ret: ret });
+  // Count the visit only once the page is on someone's screen. Link previews, background tabs and
+  // prerendered pages load it without anyone seeing it; automated browsers are skipped too.
+  function countVisit() {
+    // New or returning: this browser only remembers that it has visited before. Nothing identifies it.
+    var ret = 'new';
+    try { ret = localStorage.getItem('o2r_site_seen') ? 'returning' : 'new'; localStorage.setItem('o2r_site_seen', '1'); } catch (e) {}
+    send({ type: 'page', path: path, src: src, ret: ret });
+  }
+  if (navigator.webdriver) return;
+  function seen() { return document.visibilityState === 'visible' && !document.prerendering; }
+  if (seen()) countVisit();
+  else {
+    var check = function () {
+      if (!seen()) return;
+      document.removeEventListener('visibilitychange', check);
+      document.removeEventListener('prerenderingchange', check);
+      countVisit();
+    };
+    document.addEventListener('visibilitychange', check);
+    document.addEventListener('prerenderingchange', check);
+  }
   document.addEventListener('click', function (e) {
     var link = e.target.closest && e.target.closest('a[href]');
     if (!link) return;
